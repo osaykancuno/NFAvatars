@@ -138,7 +138,7 @@
             <li><b data-k="floor">—</b><span>Floor price</span></li>
             <li><b data-k="volume">—</b><span>Total volume</span></li>
           </ul>
-          <p class="updated" id="updated">Live from OpenSea, from launch day.</p>
+          <p class="updated" id="updated">Live from OpenSea after the first mint.</p>
         </div>
         <div class="subpane" data-col-pane="minted" hidden>
           <div class="gallery" id="mints"></div>
@@ -154,9 +154,9 @@
           <details name="facts" open><summary>Earned, not bought</summary><p>No public mint and no allowlist: the contract refuses a wallet without a finished run. Each Not Fungible Avatar comes from one paid run on THE WALL ARCADE, scored by SuperRare's server. One wallet can play 50 runs at most.</p></details>
           <details name="facts"><summary>10,000 different people</summary><p>16 roles, every skin, hair, hair color, facial hair and eyewear. 10,000 at most, on Ethereum, each person minted once.</p></details>
           <details name="facts"><summary>Tier earned, the rest is luck</summary><p>The tier is earned by playing, and the Background follows it. Moment, Expression and Item are the luck of the run, never above your tier. Legendary only if you catch the one who did it with your phone still full.</p></details>
-          <details name="facts"><summary>Entirely on chain</summary><p>Traits, picture and the live show all live in the contract: no server and no IPFS behind them. Nothing is frozen yet: the art can be locked for good, and that choice comes after launch.</p></details>
+          <details name="facts"><summary>Entirely on chain</summary><p>Traits, picture and the live show all live in the contract: no server and no IPFS behind them. Nothing is frozen yet: the art can be locked for good, and that choice comes later.</p></details>
           <details name="facts"><summary>Eighteen traits</summary><p>Background · Role · Pass · Gender · Hair · Hair Color · Facial Hair · Eyewear · Eyes · Face Mark · Earring · Expression · Item · Pin · Necklace · Moment · Tier · Score.</p></details>
-          <details name="facts"><summary>The contract</summary><p><span id="contract-fact">The contract address appears here at launch.</span> Royalties: 5% to the creator (ERC-2981).</p></details>
+          <details name="facts"><summary>The contract</summary><p><span id="contract-fact">Contract on Ethereum: <code>0xf658cfa510d8daa57179347770f3b7901af1199d</code>.</span> Royalties: 5% to the creator (ERC-2981).</p></details>
         </div>
       </div>
     </section>
@@ -244,7 +244,7 @@
         <h2>Questions, anon?</h2>
         <div class="acc">
         <details name="faq"><summary>How much does it cost?</summary><p>The trial on this site is free and mints nothing. On THE WALL ARCADE one full run costs 1 SuperRare credit, and that run's person can be minted when it ends: 1 credit = 1 run = 1 Not Fungible Avatar. The mint has no price of its own: 1 wei, the smallest amount Ethereum has, plus network gas.</p></details>
-        <details name="faq"><summary>Which chain? Where is the contract?</summary><p><span id="faq-chain">Ethereum, minted through SuperRare, and fully on chain: ownership, traits, picture and the live show all live in the contract, with no server and no IPFS behind them. The contract address appears here at launch.</span></p></details>
+        <details name="faq"><summary>Which chain? Where is the contract?</summary><p><span id="faq-chain">Ethereum, minted through SuperRare, and fully on chain: ownership, traits, picture and the live show all live in the contract, with no server and no IPFS behind them. The contract: <code>0xf658cfa510d8daa57179347770f3b7901af1199d</code>.</span></p></details>
         <details name="faq"><summary>How many Not Fungible Avatars will exist?</summary><p>10,000 at most, and never the same person twice. One per paid run: each run can mint only once, and one wallet can play at most 50 runs, so nobody fills the collection alone. After the 10,000th, the game stays free for everyone, with weekly leaderboards.</p></details>
         <details name="faq"><summary>What do I get?</summary><p>An animated Not Fungible Avatar: the person you caught, living their moment on loop, fully on chain. And, if you choose, a place in The Case Files, the collection's second game (coming: see Next).</p></details>
         <details name="faq"><summary>What is "Next"?</summary><p>The Case Files, the second game: a whodunit at the party every week, where the Avatars are the suspects and the witnesses, if their owners want. Not open yet. Meanwhile, chat with a few sample Avatars in Next.</p></details>
@@ -260,7 +260,7 @@
   </main>
   <footer class="foot">
     <a class="credit" href="https://onthewall.nfcsummit.com" target="_blank" rel="noopener noreferrer">A REMIX THE WALL EXPERIMENT · NFC SUMMIT 2027 · LISBON</a>
-    <span>By <a data-link="x" href="#">@osaykancuno</a> · <span id="contract-line">Contract: at launch</span></span>
+    <span>By <a data-link="x" href="#">@osaykancuno</a> · <span id="contract-line">Contract: 0xf658…199d</span></span>
   </footer>
 
   <dialog id="play-dialog" class="play-dialog" aria-label="Not Fungible Avatars">
@@ -297,7 +297,7 @@
       } else {
         a.setAttribute('aria-disabled', 'true');
         a.removeAttribute('href');
-        if (a.dataset.link === 'opensea') a.textContent = a.textContent.replace('View on OpenSea', 'OpenSea · at launch');
+        if (a.dataset.link === 'opensea') a.textContent = a.textContent.replace('View on OpenSea', 'OpenSea · soon');
       }
     });
     const shareText = 'Somebody pulled the rug. They all look alike. You have one photo 📱 Not Fungible Avatars: can you tell them apart? Nobody is fungible 💎\n' +
@@ -517,10 +517,10 @@
 
     /* TIERS: a flat colour for Common and Rare, a picture of Lisbon for Epic and Legendary, with the full minted show (the NFT's GIF) */
     const RAR = [
-      { act: 5, expression: 'Low Battery', prop: 'Pastel de Nata', look: L(2, 2, 0, 1, 0, 1), how: 'Cleared fewer than 2 levels' },
-      { act: 2, expression: 'Told You So', prop: 'Cold Wallet', look: L(1, 4, 6, 4, 0, 0), how: 'Cleared 2 levels or more' },
-      { act: 3, expression: 'Down Bad', prop: 'Rocket', look: L(12, 6, 4, 0, 0, 0), how: 'Cleared 4 levels or more' },
-      { act: 4, expression: 'Galaxy Brain', prop: 'Crown', look: L(10, 5, 4, 0, 0, 0), how: 'Catch the one who did it' }
+      { act: 5, expression: 'Low Battery', prop: 'Pastel de Nata', look: L(2, 2, 0, 1, 0, 1), how: 'Finish a run' },
+      { act: 2, expression: 'Told You So', prop: 'Cold Wallet', look: L(1, 4, 6, 4, 0, 0), how: 'Clear 2 levels' },
+      { act: 3, expression: 'Down Bad', prop: 'Rocket', look: L(12, 6, 4, 0, 0, 0), how: 'Clear 5 levels, or catch them with a bar missing' },
+      { act: 4, expression: 'Galaxy Brain', prop: 'Crown', look: L(10, 5, 4, 0, 0, 0), how: 'Catch them with your phone still full' }
     ];
     RAR.forEach((d, i) => {
       const el = document.createElement('figure');
@@ -653,7 +653,7 @@
         if (d.sales.length) { $('sales').innerHTML = cards(d.sales, true); $('sales').hidden = false; $('sales-title').hidden = false; }
         if (!opensea && https(d.collection.url)) {
           opensea = d.collection.url;
-          document.querySelectorAll('[data-link="opensea"]').forEach((a) => { a.href = opensea; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.removeAttribute('aria-disabled'); a.textContent = a.textContent.replace('OpenSea · at launch', 'View on OpenSea'); });
+          document.querySelectorAll('[data-link="opensea"]').forEach((a) => { a.href = opensea; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.removeAttribute('aria-disabled'); a.textContent = a.textContent.replace('OpenSea · soon', 'View on OpenSea'); });
         }
         refit();
       }
