@@ -212,7 +212,7 @@
       <div class="glass">
         <p class="eyebrow">HOW TO MINT</p>
         <h2><span class="nw">1 credit = 1 run</span> <span class="nw">= 1 Not Fungible Avatar.</span></h2>
-        <p class="section-lead">No open mint: every Avatar is earned in a real run on THE WALL ARCADE. 10,000 at most.</p>
+        <p class="section-lead">No open mint: every Avatar is earned in a real run on THE WALL ARCADE, until December 24. 10,000 at most.</p>
         <div class="subtabs" role="tablist" aria-label="Minting">
           <button role="tab" type="button" class="sub" data-mint-sub="steps" aria-selected="true">Five steps</button>
           <button role="tab" type="button" class="sub" data-mint-sub="traits" aria-selected="false">How traits are earned</button>
@@ -245,7 +245,7 @@
         <div class="acc">
         <details name="faq"><summary>How much does it cost?</summary><p>The trial on this site is free and mints nothing. On THE WALL ARCADE one full run costs 1 SuperRare credit, and that run's person can be minted when it ends: 1 credit = 1 run = 1 Not Fungible Avatar. The mint has no price of its own: 1 wei, the smallest amount Ethereum has, plus network gas.</p></details>
         <details name="faq"><summary>Which chain? Where is the contract?</summary><p><span id="faq-chain">Ethereum, minted through SuperRare, and fully on chain: ownership, traits, picture and the live show all live in the contract, with no server and no IPFS behind them. The contract: <code>0xf658cfa510d8daa57179347770f3b7901af1199d</code>.</span></p></details>
-        <details name="faq"><summary>How many Not Fungible Avatars will exist?</summary><p>10,000 at most, and never the same person twice. One per paid run: each run can mint only once, and one wallet can play at most 50 runs, so nobody fills the collection alone. After the 10,000th, the game stays free for everyone, with weekly leaderboards.</p></details>
+        <details name="faq"><summary>How many Not Fungible Avatars will exist?</summary><p>10,000 at most, and never the same person twice. One per paid run: each run can mint only once, and one wallet can play at most 50 runs, so nobody fills the collection alone. The mint closes on December 24: after that day a run no longer earns an Avatar, and a run you finished before can still be minted. Then the game stays free for everyone, with no mint, next to The Case Files.</p></details>
         <details name="faq"><summary>What do I get?</summary><p>An animated Not Fungible Avatar: the person you caught, living their moment on loop, fully on chain. And, if you choose, a place in The Case Files, the collection's second game (coming: see Next).</p></details>
         <details name="faq"><summary>What is "Next"?</summary><p>The Case Files, the second game: a whodunit at the party every week, where the Avatars are the suspects and the witnesses, if their owners want. Not open yet. Meanwhile, chat with a few sample Avatars in Next.</p></details>
         <details name="faq"><summary>How do I get a Legendary?</summary><p>Clear all six levels and catch the one who pulled the rug, on the rooftop, with your phone still full: all five bars. Every door gives a bar back. No luck, no allowlist, just your eyes.</p></details>
@@ -318,7 +318,7 @@
     }
 
     /* ---------- names stay whole: "Not Fungible / Avatars" on two lines reads as two things ---------- */
-    const KEEP = /([A-Za-z]+(?:-[A-Za-z0-9]+)+|Not Fungible Avatars?|THE WALL ARCADE|NFC Summit 2027|NFC Lisbon|Tram 28|Bull Run|Wall of Shame|The Case Files|Case Files|pastel de nata|Pastel de Nata|Golden Hour|SuperRare's server|\d[\d,.]* (?:credits?|runs?|levels?|bars?|seconds|minutes|wei|ETH|gwei|people|roles|traits|items|places|ways|per wallet|at most))/g;
+    const KEEP = /([A-Za-z]+(?:-[A-Za-z0-9]+)+|Not Fungible Avatars?|THE WALL ARCADE|NFC Summit 2027|December 24|NFC Lisbon|Tram 28|Bull Run|Wall of Shame|The Case Files|Case Files|pastel de nata|Pastel de Nata|Golden Hour|SuperRare's server|\d[\d,.]* (?:credits?|runs?|levels?|bars?|seconds|minutes|wei|ETH|gwei|people|roles|traits|items|places|ways|per wallet|at most))/g;
     const KEEP1 = new RegExp(KEEP.source);      // no /g: test() must not move lastIndex
     function keepWhole(root) {
       const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement && !n.parentElement.closest('script, style, .nw, .nfa-headline, #chat-log, input, textarea, .nfa-btn, .tab, .sub, .bar-play') && KEEP1.test(n.textContent) ? 1 : 2) });
