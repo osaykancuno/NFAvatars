@@ -245,6 +245,7 @@ html.app .foot { padding-right: 130px; justify-content: flex-start; }
 }
 .hero-card .lead { max-width: none; }
 .mint-dates { margin: 12px 0 0; font-weight: 800; font-size: 15px; color: #dfe7ff; } .mint-dates b { color: var(--nfa-tram); white-space: nowrap; } .mint-dates .md-short { display: none; } @media (max-width: 600px) { #home .chip { display: none; } .mint-dates { margin-top: 6px; font-size: 14px; line-height: 1.2; white-space: nowrap; } .mint-dates .md-long { display: none; } .mint-dates .md-short { display: inline; } }
+.mint-dates .mint-here { color: var(--nfa-tram); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; } .mint-dates .mint-here:hover { color: #fff; }
 .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
 .doors button { appearance: none; cursor: pointer; text-align: left; color: #fff; font-family: var(--nfa-font); background: rgba(255,255,255,.07); border: 2px solid rgba(255,255,255,.18); border-radius: 14px; padding: 10px 12px; transition: transform .12s ease, background .12s ease; }
 .doors button:hover { transform: translateY(-3px); background: rgba(255,207,31,.18); }
