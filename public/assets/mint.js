@@ -70,7 +70,7 @@
         await refresh();
         return;
       }
-      if (status >= 400 && status < 500) throw new Error(body.error || 'The mint did not go through.');
+      if (status >= 400 && status < 500 && status !== 429) throw new Error(body.error || 'The mint did not go through.');
     }
     say('The block is taking long. Your NFT will be in your wallet.');
   }

@@ -99,4 +99,4 @@ export default async (req) => {
   return new Response(JSON.stringify(registrationFile(t, site, process.env.NFA_CONTRACT || null, chainId, sample)), { headers: { ...headers, 'cache-control': 'public, max-age=3600' } });
 };
 
-export const config = { path: '/api/agent', rateLimit: { windowLimit: 20, windowSize: 60, aggregateBy: ['ip', 'domain'] } };
+export const config = { path: '/api/agent', rateLimit: { windowLimit: 200, windowSize: 60, aggregateBy: ['ip', 'domain'] } };

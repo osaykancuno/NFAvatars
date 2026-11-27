@@ -51,4 +51,5 @@ export default async (req) => {
   }
 };
 
-export const config = { path: '/api/claim', rateLimit: { windowLimit: 40, windowSize: 60, aggregateBy: ['ip', 'domain'] } };
+// high: players at an event share one IP, and the game and /mint/ ask in loops
+export const config = { path: '/api/claim', rateLimit: { windowLimit: 1000, windowSize: 60, aggregateBy: ['ip', 'domain'] } };
