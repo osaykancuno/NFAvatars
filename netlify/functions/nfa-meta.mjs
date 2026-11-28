@@ -34,7 +34,7 @@ export const NAMES = {
 };
 
 /* The same picks as the art's bustDetails (index.html) and the contract's _details: nothing is stored, all comes from the token's own numbers. */
-const EYES_PICK = [0, 0, 0, 1, 1, 2, 3, 3, 4, 5], MARK_PICK = [0, 0, 0, 0, 0, 1, 1, 2], EAR_FEM = [0, 0, 1, 1, 2, 2, 3, 3], EAR_MASC = [0, 0, 0, 0, 0, 0, 1, 3];
+const EYES_PICK = [0, 0, 0, 1, 1, 2, 3, 3, 4, 5], MARK_PICK = [0, 0, 0, 0, 0, 1, 1, 2], EAR_FEM = [0, 0, 1, 1, 2, 2, 3, 3], EAR_MASC = [0, 0, 0, 0, 0, 0, 0, 0];
 const PIN_PICK = [0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], NECK_PICK = [0, 0, 0, 0, 1, 2, 3, 4];
 function mix32(v) {
   let h = Math.imul((v ^ 0x5bd1) >>> 0, 0x9e3779b1) >>> 0;

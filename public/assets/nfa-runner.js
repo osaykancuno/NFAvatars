@@ -525,7 +525,7 @@
           if (p.battery === 1 && !wasLow) { wasLow = true; text2dm(DM_LOW, true); }
           if (p.battery > 1) wasLow = false;
         } else {
-          card = { lv: p.lv, life: 0 };
+          card = { lv: p.lv, life: 0, first: true };   // the run's first card: nothing was recovered yet (the trial starts in a middle place)
           text2dm(DM_LEVEL[p.lv], true);
         }
         prev = { lv: p.lv, queue: p.queue.slice(), targetAt: p.targetAt, door: p.door, won: p.won, battery: p.battery, bull: p.bull };
@@ -916,7 +916,7 @@
           text(ctx, 'LEVEL ' + (card.lv + 1) + ' OF 6', W / 2, H * 0.3 + 24, 13, '#d9dcf0', 'center', 800);
           text(ctx, T.title, W / 2, H * 0.3 + 56, T.title.length > 16 ? 25 : 31, PLACES[card.lv].door, 'center', 900, 5);
           wrapped(ctx, T.hint, W / 2, H * 0.3 + 100, 14, '#ffffff', W - 44, 0);
-          if (card.lv > 0) text(ctx, 'RUG RECOVERED ' + Math.round(card.lv * 100 / 6) + '%', W / 2, H * 0.3 + 152, 14, '#5be38f', 'center', 900, 4);
+          if (card.lv > 0 && !card.first) text(ctx, 'RUG RECOVERED ' + Math.round(card.lv * 100 / 6) + '%', W / 2, H * 0.3 + 152, 14, '#5be38f', 'center', 900, 4);
           ctx.globalAlpha = 1;
         }
         // the last second of a run

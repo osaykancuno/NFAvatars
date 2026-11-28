@@ -611,7 +611,7 @@
     ];
     const BADGE_OF_ROLE = [0, 1, 0, 1, 1, 2, 0, 2, 3, 3, 2, 0, 0, 2, 0, 2];
     const BADGES = [{ text: 'Guest', color: '#1f5fbf' }, { text: 'VIP', color: '#ffcf1f' }, { text: 'Backstage', color: '#e2603a' }, { text: 'All Access', color: '#2fbf71' }];
-    const SKIN = ['#ffe0c4', '#f5c9a3', '#e8b48a', '#d29b6c', '#b07a4f', '#8d5a3b', '#6b4229', '#4a2e1f'];
+    const SKIN = ['#ffe8d6', '#ffdcc4', '#f8cfb0', '#f1c2a0', '#e9b691', '#dfa981', '#b07a4f', '#6b4229'];   // light to dark: six light tones in eight
     const HAIR_COLOR = ['#2a2433', '#4a2c1d', '#7a4a2a', '#a0432a', '#e8c167', '#b9b4bf', '#f0eef2', '#e2603a'];
     const RARITY_COLORS = ['#9aa3b8', '#3da5ff', '#b14dff', '#ffc21a'];   // = --common/--rare/--epic/--legendary
     const FONT_STACK = '"Fredoka", ui-rounded, "Arial Rounded MT Bold", Brand, system-ui, sans-serif';
@@ -951,7 +951,7 @@
         const heart = (x) => { rect(x, ey, 1, 2, '#ff3d6e'); rect(x + 2, ey, 1, 2, '#ff3d6e'); rect(x, ey + 1, 3, 2, '#ff3d6e'); put(x + 1, ey + 3, '#ff3d6e'); put(x, ey, '#ff9db4'); };
         const cross = (x) => { put(x, ey, OUTLINE); put(x + 2, ey, OUTLINE); put(x + 1, ey + 1, OUTLINE); put(x, ey + 2, OUTLINE); put(x + 2, ey + 2, OUTLINE); };
         const both = (f, a) => { f(ex1, a); if (!side) f(ex2, a); };
-        const mx = side ? HX + 5 : 24, my = HY + 6, lip = L.skin >= 5 ? '#f2a0ad' : '#7a2b3a';
+        const mx = side ? HX + 5 : 24, my = HY + 6, lip = L.skin >= 6 ? '#f2a0ad' : '#7a2b3a';
         const mouth = {
           smile: () => { rect(mx - 2, my + 1, 5, 1, lip); put(mx - 3, my, lip); put(mx + 3, my, lip); },
           open: () => { rect(mx - 2, my, 5, 2, '#5a1630'); rect(mx - 1, my + 1, 3, 1, '#ff6f91'); },
@@ -1114,7 +1114,7 @@
        tools/make-onchain-art.cjs record the parts for the contract. */
     const EYE_COLOR = ['#3a2a22', '#6b4423', '#2f7d4f', '#2b6cb0', '#7a8a99', '#b0782a'];
     const EYES_PICK = [0, 0, 0, 1, 1, 2, 3, 3, 4, 5], MARK_PICK = [0, 0, 0, 0, 0, 1, 1, 2];
-    const EAR_FEM = [0, 0, 1, 1, 2, 2, 3, 3], EAR_MASC = [0, 0, 0, 0, 0, 0, 1, 3];
+    const EAR_FEM = [0, 0, 1, 1, 2, 2, 3, 3], EAR_MASC = [0, 0, 0, 0, 0, 0, 0, 0];   // earrings are a woman's
     const PIN_PICK = [0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], NECK_PICK = [0, 0, 0, 0, 1, 2, 3, 4];
     const FEM_NECK = 0x7ce1;                     // the roles whose top leaves a neckline (bit = role)
     const SEQUIN = { '1,0': '#ffffff', '5,3': '#ffffff', '2,6': '#ffffff', '6,7': '#bfe3ff' };   // an 8 x 8 tile, Epic and Legendary
@@ -1177,14 +1177,16 @@
 
       part('hairBack', () => {
         layer('hairBack');
-        if (hair === 1) { ball(CX, HY - 10, RX + 9, RY + 6, H, null, true); ball(CX - RX - 3, HY + 4, 8, 12, H); ball(CX + RX + 3, HY + 4, 8, 12, H); }
-        if (hair === 2) { ball(CX, HY - 2, RX + 4, RY + 4, H, null, true); rect(CX - RX - 4, HY, RX * 2 + 8, END - HY, H.base); rect(CX - RX - 4, HY, 2, END - HY, H.hi); rect(CX + RX + 1, HY + 4, 3, END - HY - 4, H.lo); }
-        if (hair === 6) { ball(CX, HY - 1, RX + 5, RY + 4, H, null, true); ball(CX, HY + 11, RX + 5, 14, H); }
+        if (hair === 1) { ball(CX, HY - 10, RX + 9, RY + 6, H, null, true); if (fem) { ball(CX - RX - 3, HY + 4, 8, 12, H); ball(CX + RX + 3, HY + 4, 8, 12, H); } }
+        // a man wears the long styles short: Long to the jaw, a Bob without its fall, short Braids, the Ponytail as a small tail
+        const hairEnd = fem ? END : HY + 12;
+        if (hair === 2) { ball(CX, HY - 2, RX + 4, RY + 4, H, null, true); rect(CX - RX - 4, HY, RX * 2 + 8, hairEnd - HY, H.base); rect(CX - RX - 4, HY, 2, hairEnd - HY, H.hi); rect(CX + RX + 1, HY + 4, 3, hairEnd - HY - 4, H.lo); }
+        if (hair === 6) { ball(CX, HY - 1, RX + 5, RY + 4, H, null, true); if (fem) ball(CX, HY + 11, RX + 5, 14, H); }
         if (hair === 3) ball(CX, TOP - 5, 11, 9, H, null, true);
         if (hair === 4) ball(CX, HY - 2, RX + 3, RY + 3, H, null, true);
         if (hair === 7) {                                  // Ponytail: gathered high at the back, the tail falls behind the right ear
           ball(CX + 17, TOP + 5, 13, 9, H, null, true);
-          for (let i = 0; i < 6; i++) ball(CX + RX + 2 + i, TOP + 17 + i * 7, 6.5 - i * 0.6, 5.5, H, null, i === 0);
+          for (let i = 0; i < (fem ? 6 : 0); i++) ball(CX + RX + 2 + i, TOP + 17 + i * 7, 6.5 - i * 0.6, 5.5, H, null, i === 0);
           rect(CX + RX - 2, TOP + 9, 8, 3, PONY_TIE); rect(CX + RX - 2, TOP + 9, 8, 1, '#ff8a5c');
         }
       });
@@ -1257,7 +1259,7 @@
         rect(CX - 5, HY + RY - 3, 10, BY - HY - RY + 4, skin.lo);
         for (const s of [-1, 1]) { const x = CX + s * (RX + 1); ball(x, HY + 6, 4, 5.5, skin); rect(x - 1, HY + 5, 2, 3, skin.lo); }
         ball(CX, HY, RX, RY, skin);
-        const cheek = pxMix(skinC, '#ff6f91', 0.55), lip = L.skin >= 5 ? '#f2a0ad' : '#7a2b3a', white = '#ffffff', iris = EYE_COLOR[D.eyes];
+        const cheek = pxMix(skinC, '#ff6f91', 0.55), lip = L.skin >= 6 ? '#f2a0ad' : '#7a2b3a', white = '#ffffff', iris = EYE_COLOR[D.eyes];
         if (glasses) { layer('lens'); for (const x of [eL, eR]) ball(x, ey, 8, 7, flat(pxMix(skinC, '#ffffff', 0.4))); }
         layer('face');
         const sideOf = (x) => (x < CX ? -1 : 1);
@@ -1283,8 +1285,10 @@
           smirk: () => { rect(CX - 3, my + 1, 7, 2, lip); rect(CX + 4, my - 1, 2, 2, lip); },
           frown: () => { rect(CX - 3, my, 7, 2, lip); rect(CX - 5, my + 1, 2, 2, lip); rect(CX + 4, my + 1, 2, 2, lip); }
         };
-        const blush = () => { for (const x of [CX - 26, CX + 17]) { rect(x + 1, ey + 5, 7, 4, cheek); rect(x, ey + 6, 9, 2, cheek); } };
-        const browC = pxMix(HAIR_COLOR[hairI], OUTLINE, 0.35), brows = [];
+        // rosy cheeks are a woman's: drawn with her lashes (the contract's lash layer), after the face
+        let blushed = false;
+        const blush = () => { blushed = true; };
+        const browC = pxMix(HAIR_COLOR[hairI], OUTLINE, 0.55), brows = [];
         let showBrows = !fem;
         const f = spec.face || 'Smiley';
         switch (f) {
@@ -1306,9 +1310,13 @@
           case 'blink': both(closed); mouth.smile(); blush(); break;
           default: both(happy); mouth.open(); blush(); break;       // Smiley = Good Vibes: the smiling eyes of the reference
         }
-        if (showBrows) { layer('brow'); for (const [x, dy] of brows.length ? brows : [[eL, 0], [eR, 0]]) rect(x - 4, ey - 9 + dy, 9, 2, browC); }
+        if (showBrows) { layer('brow'); for (const [x, dy] of brows.length ? brows : [[eL, 0], [eR, 0]]) { if (fem) rect(x - 4, ey - 9 + dy, 9, 2, browC); else { rect(x - 5, ey - 10 + dy, 11, 3, browC); } } }   // a man's brows: wider and thicker
+        if (fem) layer('lash');
+        if (fem && blushed) {
+          for (const x of [CX - 26, CX + 17]) { rect(x + 1, ey + 5, 7, 4, cheek); rect(x, ey + 6, 9, 2, cheek); }
+          if (f === 'Belly Laugh') { rect(eL - 7, ey + 2, 2, 7, '#7fd0ff'); rect(eR + 6, ey + 2, 2, 7, '#7fd0ff'); }   // the tears stay over the cheeks
+        }
         if (fem && lashes.length) {
-          layer('lash');
           for (const [x, s, kind] of lashes) {                 // two bold lashes at the outer corner
             const y = kind === 1 ? ey + 1 : kind === 2 ? ey + 2 : ey - 3, o = kind === 1 ? 6 : kind === 2 ? 5 : 4, at = (i, j) => rect(x + s * (o + i) - (s < 0 ? 1 : 0), y + j, 2, 1, OUTLINE);
             at(0, 0); at(1, -1); at(2, -2); at(1, 2); at(2, 2);
@@ -1321,12 +1329,18 @@
           else rect(CX + 11, my + 1, 2, 2, pxMix(skinC, OUTLINE, 0.7));
         }
         layer('beard');
-        if (facial === 1) for (let y = my - 5; y <= HY + RY; y++) for (let x = CX - RX; x < CX + RX; x++) {
-          const dx = (x + 0.5 - CX) / RX, dy = (y + 0.5 - HY) / RY, d = dx * dx + dy * dy;
-          if (d > 1 || d < 0.42 || (dxc(x) < 10 && y < my + 5)) continue;
-          put(x, y, (x + y) % 4 ? Bd.base : Bd.lo);
+        // beard and moustache in the hair's darker tones, with an ink edge on top: readable on every skin
+        if (facial === 1) {
+          const topOf = new Map();
+          for (let y = my - 5; y <= HY + RY; y++) for (let x = CX - RX; x < CX + RX; x++) {
+            const dx = (x + 0.5 - CX) / RX, dy = (y + 0.5 - HY) / RY, d = dx * dx + dy * dy;
+            if (d > 1 || d < 0.42 || (dxc(x) < 10 && y < my + 5)) continue;
+            put(x, y, (x + y) % 4 ? Bd.lo : Bd.deep);
+            if (!topOf.has(x)) topOf.set(x, y);
+          }
+          for (const [x, y] of topOf) put(x, y - 1, OUTLINE);
         }
-        if (facial === 2) { rect(CX - 8, my - 4, 17, 2, Bd.base); rect(CX - 10, my - 3, 4, 3, Bd.base); rect(CX + 7, my - 3, 4, 3, Bd.base); }
+        if (facial === 2) { rect(CX - 8, my - 4, 17, 2, Bd.lo); rect(CX - 10, my - 3, 4, 3, Bd.lo); rect(CX + 7, my - 3, 4, 3, Bd.lo); rect(CX - 8, my - 5, 17, 1, OUTLINE); rect(CX - 10, my - 4, 2, 1, OUTLINE); rect(CX + 9, my - 4, 2, 1, OUTLINE); }
         if (glasses) {
           layer('glasses');
           for (const x of [eL, eR]) for (let a = 0; a < 56; a++) { const t = a / 56 * TAU; rect(Math.round(x + Math.cos(t) * 8 - 0.5), Math.round(ey + Math.sin(t) * 7 - 0.5), 2, 2, OUTLINE); }
@@ -1352,11 +1366,11 @@
         switch (hair) {
           case 0: cap((d) => TOP + 12 + d * 0.2); rect(CX - 21, TOP + 12, 7, 5, H.base); rect(CX - 7, TOP + 11, 12, 5, H.base); rect(CX + 11, TOP + 12, 9, 3, H.base); sideburns(10, H.base); break;
           case 1: ball(CX, HY - 10, RX + 9, RY + 6, H, (x, y) => y <= TOP + 10 + dxc(x) * 0.3, true); break;
-          case 2: cap((d) => TOP + 8 + d * 0.58); rect(CX - RX - 3, HY - 4, 6, END - HY + 4, H.base); rect(CX - RX - 3, HY - 4, 2, END - HY + 4, H.hi); rect(CX + RX - 3, HY - 4, 6, END - HY + 4, H.lo); break;
+          case 2: { const e = fem ? END : HY + 12; cap((d) => TOP + 8 + d * 0.58); rect(CX - RX - 3, HY - 4, 6, e - HY + 4, H.base); rect(CX - RX - 3, HY - 4, 2, e - HY + 4, H.hi); rect(CX + RX - 3, HY - 4, 6, e - HY + 4, H.lo); break; }
           case 3: cap((d) => TOP + 11 + d * 0.3); break;
-          case 4: cap((d) => TOP + 9 + d * 0.5); for (let i = 0; i < 10; i++) for (const s of [-1, 1]) ball(CX + s * (RX + 2), HY + 2 + i * 5, 4.2, 3.2, i % 2 ? flat(H.lo) : H); break;
+          case 4: cap((d) => TOP + 9 + d * 0.5); for (let i = 0; i < (fem ? 10 : 2); i++) for (const s of [-1, 1]) ball(CX + s * (RX + 2), HY + 2 + i * 5, 4.2, 3.2, i % 2 ? flat(H.lo) : H); break;
           case 5: ball(CX, HY, RX, RY, pxRamp(pxMix(skinC, HAIR_COLOR[hairI], 0.45)), (x, y) => y <= TOP + 8 + dxc(x) * 0.25); sideburns(6, pxMix(skinC, HAIR_COLOR[hairI], 0.45)); break;
-          case 6: cap((d) => TOP + 14 + (d > 21 ? (d - 21) * 3.6 : 0)); for (let x = CX - 16; x <= CX + 16; x += 8) rect(x, TOP + 12, 1, 3, H.lo); break;
+          case 6: cap((d) => TOP + 14 + (d > 21 ? (d - 21) * (fem ? 3.6 : 1.2) : 0)); for (let x = CX - 16; x <= CX + 16; x += 8) rect(x, TOP + 12, 1, 3, H.lo); break;
           case 7: cap((d) => TOP + 10 + d * 0.42); for (const x of [CX - 14, CX - 6, CX + 2, CX + 10]) rect(x, TOP + 2, 1, 6, H.lo); sideburns(5, H.base); break;   // pulled back, combed
           default: break;
         }
@@ -1491,7 +1505,7 @@
       let sy = 1, dy = 0, armL = 0.3, armR = 0.3, face = 'Smiley', hold = null, holdL = null, gaze = o.gaze;
       const fx = [];
       const bob = Math.sin(t * 3 * W1 + L.role) * r * 0.03;
-      const blink = Math.sin(t * 2 * W1 + L.role * 1.7) > 0.985;
+      const blink = t !== HERO_T && Math.sin(t * 2 * W1 + L.role * 1.7) > 0.985;   // never in the still: the contract draws it with open eyes
 
       switch (o.pose) {
         case 'cue': {                      // about to do it: anticipation, and a hint of the moment
@@ -1788,7 +1802,14 @@
     }
     /* The show is drawn on the bust's own grid, 96 on the short side (a wide or a tall canvas shows more scene, never a stretched person),
        and scaled up with pixels all of one size. */
+    /* Every mint plays its show its own way: where its loop starts, how many hops it celebrates with, how much it bounces.
+       All of it periodic in the loop, so a GIF still loops; the still at HERO_T is the same for everyone (the contract draws it). */
+    function showVariant(d) {   // the offset never falls on the loop's own edge
+      const v = mix32(((d.look & 0xffff) ^ Math.imul((d.score | 0) + 1, 2654435761)) >>> 0);
+      return { offset: (((v >>> 3) & 15) + 0.37) / 16 * MINT_CYCLE, hops: 2 + (v >>> 7) % 3, bounce: 0.03 + ((v >>> 9) & 3) * 0.012 };
+    }
     function drawMintedAvatar(ctx, w, h, d, time) {
+      if (time !== HERO_T) time = (((time + showVariant(d).offset) % MINT_CYCLE) + MINT_CYCLE) % MINT_CYCLE;
       const lw = Math.max(96, Math.round(96 * w / h)), lh = Math.max(96, Math.round(96 * h / w)), low = lowCanvas(ctx, lw, lh);
       if (!low) { drawMintedScene(ctx, w, h, d, time); return; }
       const lc = low.getContext('2d');
@@ -1818,8 +1839,9 @@
       // the choreography
       let pose = 'idle', k = 0, q = 0, squash = [1, 1], lift = 0, gaze = null, armsFrom = null, armsMix = 1;
       const idleR = HAND_PROPS.indexOf(d.prop) >= 0 ? 1.1 : 0.3;
+      const vr = showVariant(d);
       if (u < 0.5) {                                       // idle bounce
-        const b = Math.sin(u / 0.5 * Math.PI) * 0.04; squash = [1 + b, 1 - b];
+        const b = Math.sin(u / 0.5 * Math.PI) * vr.bounce; squash = [1 + b, 1 - b];
       } else if (u < 0.9) {                                // get ready: a little crouch, the hands start to move
         q = (u - 0.5) / 0.4; pose = 'cue';
         armsFrom = [0.3, idleR]; armsMix = easeOut(q);
@@ -1827,7 +1849,7 @@
         k = (u - 0.9) / 1.6; pose = 'action';
         const beat = Math.sin(k * Math.PI * 6) * 0.04; squash = [1 + beat, 1 - beat];
       } else if (u < 3.7) {                                // celebrate: two small hops, always in frame
-        const hq = ((u - 2.5) / 0.6) % 1;
+        const hq = ((u - 2.5) / (1.2 / vr.hops)) % 1;      // two, three or four hops, the mint's own
         lift = Math.sin(hq * Math.PI) * r * 0.4;
         squash = hq < 0.12 || hq > 0.88 ? [1.1, 0.92] : [0.96, 1.05];
         pose = 'dodged'; gaze = { x: (gx - w / 2) / (w * 0.5), y: -0.6 };
