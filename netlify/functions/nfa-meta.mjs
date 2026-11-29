@@ -19,11 +19,19 @@ export const NAMES = {
   role: ['Artist', 'Collector', 'Dev', 'Founder', 'Curator', 'Streamer', 'Degen', 'DJ', 'Whale', 'Bodyguard', 'Barista', 'Gamer', 'Meme Lord', 'Photographer', 'Skater', 'Chef'],
   pass: ['Guest', 'VIP', 'Backstage', 'All Access'],
   passOfRole: [0, 1, 0, 1, 1, 2, 0, 2, 3, 3, 2, 0, 0, 2, 0, 2],
-  hair: ['Short', 'Afro', 'Long', 'Top Bun', 'Braids', 'Shaved', 'Bob', 'Ponytail'],
+  /* hair: index hair * 2 + woman. outfit: index cut * 2 + woman. headwear: index type * 2 - 1 + woman, 0 = none. */
+  hair: ['Quiff Fade', 'Pixie Flick', 'Flat Top', 'Cloud Puffs', 'Slick Back', 'Neon Tips', 'Top Knot', 'Space Buns', 'Cornrows', 'Cable Braids', 'Mohawk', 'Buzz Curl', 'Spikes', 'Blunt Bob', 'Low Tail', 'Twin Tails'],
+  outfit: ['Armor Vest', 'Wrap Coat', 'Biker Jacket', 'Cape Collar', 'Long Coat', 'Light Bomber', 'Cargo Rig', 'Tech Hood', 'Varsity Jacket', 'Flare Jacket', 'Utility Poncho', 'Puff Shoulders', 'Racer Suit', 'Pleated Tunic', 'Quilted Jacket', 'One-Side Cape'],
+  outfitColor: ['Midnight', 'Carbon', 'Azul', 'Teal', 'Brick', 'Wine', 'Moss', 'Mustard', 'Sand', 'Ice', 'Cloud', 'Clay'],
+  trim: ['Tram Yellow', 'Neon Blue', 'Ember', 'Cream', 'Ink', 'Mint'],
+  headwear: ['None', 'Flat Cap', 'Flower Beret', 'Stream Headset', 'Halo Headset', 'Backwards Cap', 'Slouch Cap', 'Studio Cans', 'Orbit Cans', 'Snapback', 'Fin Cap', 'Field Hat', 'Bow Hat', 'Cuffed Beanie', 'Pom Beanie', 'Tall Toque', 'Puff Toque'],
+  headOfRole: [1, 0, 0, 0, 0, 2, 3, 4, 0, 0, 0, 5, 0, 6, 7, 8],
+  paint: ['None', 'Neon Band', 'Chin Line'],
+  cyberware: ['None', 'Visor', 'Cyber Eye', 'Temple Chip', 'Antenna'],
   hairColor: ['Black', 'Dark Brown', 'Brown', 'Auburn', 'Blonde', 'Silver', 'White', 'Copper'],
   facial: ['None', 'Beard', 'Moustache'],
   /* Common: six quiet flat colours; Rare: six bright ones; the colour is the person's (see backdropIndex). Epic and Legendary: a picture. */
-  backdrop: ['Calcada', 'Nata', 'Sardine', 'Bica', 'Sand', 'Fog', 'Azulejo', 'Tram', 'Terracotta', 'Tagus', 'Jacaranda', 'Manjerico', 'Alfama Rooftops', 'Tagus Golden Hour'],
+  backdrop: ['Calcada', 'Nata', 'Sardine', 'Bica', 'Sand', 'Fog', 'Azulejo', 'Tram', 'Terracotta', 'Tagus', 'Jacaranda', 'Manjerico', 'Night Tram', 'Azulejo Circuit', 'Rain Alley', 'Antenna Sunset', 'Server Cellar', 'Paper Lanterns', 'Golden Core', 'Bridge of Light', 'Sky Fleet'],
   rarity: ['Common', 'Rare', 'Epic', 'Legendary'],
   /* What the bust shows: from the person (Gender, Eyes, Face Mark, Earring) and from the mint (Pin, Necklace). See details() below. */
   eyes: ['Brown', 'Hazel', 'Green', 'Blue', 'Grey', 'Amber'],
@@ -34,7 +42,7 @@ export const NAMES = {
 };
 
 /* The same picks as the art's bustDetails (index.html) and the contract's _details: nothing is stored, all comes from the token's own numbers. */
-const EYES_PICK = [0, 0, 0, 1, 1, 2, 3, 3, 4, 5], MARK_PICK = [0, 0, 0, 0, 0, 1, 1, 2], EAR_FEM = [0, 0, 1, 1, 2, 2, 3, 3], EAR_MASC = [0, 0, 0, 0, 0, 0, 0, 0];
+const EYES_PICK = [0, 0, 0, 1, 1, 2, 3, 3, 4, 5], MARK_PICK = [0, 0, 0, 0, 0, 1, 1, 2], EAR_FEM = [0, 0, 1, 1, 2, 2, 3, 3], EAR_MASC = [0, 0, 0, 0, 0, 0, 0, 0], TECH_PICK = [0, 0, 1, 2, 3, 3, 4, 4], AVOID_TRIM = [4, 4, 255, 255, 2, 255, 255, 0, 3, 1, 3, 2];
 const PIN_PICK = [0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], NECK_PICK = [0, 0, 0, 0, 1, 2, 3, 4];
 function mix32(v) {
   let h = Math.imul((v ^ 0x5bd1) >>> 0, 0x9e3779b1) >>> 0;
@@ -44,9 +52,12 @@ function mix32(v) {
 export function details(look, action, expression, prop, score) {
   look &= 0xffff;
   if (((look >> 13) & 3) === 3 || ((look >> 7) & 7) === 7) look &= 0x9fff;
-  const facial = (look >> 13) & 3, h = mix32(look), fem = facial ? 0 : h & 1;
+  const h = mix32(look), fem = h & 1, worn = TECH_PICK[(mix32(mix32((look ^ 0x7ec4) >>> 0)) >>> 5) & 7];
+  const tech = look >> 15 === 1 && (worn === 1 || worn === 2) ? 3 : worn;      // nothing may hide the glasses
+  const w = mix32(mix32((look ^ 0x5a1d) >>> 0)), cut = w >>> 24 & 7, wear = (w >>> 4 & 0xfff) % 12, picked = (w >>> 16 & 0xff) % 6;
+  const trim = picked === AVOID_TRIM[wear] ? (picked + 1) % 6 : picked;
   const m = mix32((look + Math.imul(action, 65537) + Math.imul(expression, 2097169) + Math.imul(prop, 33554467) + Math.imul(score | 0, 7919)) >>> 0);
-  return { fem, eyes: EYES_PICK[(h >>> 1) % 10], mark: MARK_PICK[(h >>> 8) & 7], earring: (fem ? EAR_FEM : EAR_MASC)[(h >>> 12) & 7], pin: PIN_PICK[m & 15], necklace: NECK_PICK[(m >>> 8) & 7] };
+  return { fem, eyes: EYES_PICK[(h >>> 1) % 10], mark: MARK_PICK[(h >>> 8) & 7], earring: (fem ? EAR_FEM : EAR_MASC)[(h >>> 12) & 7], pin: PIN_PICK[m & 15], necklace: NECK_PICK[(m >>> 8) & 7], tech, cut, wear, trim };
 }
 const tier = (i) => (i < 3 ? 0 : i < 6 ? 1 : i < 9 ? 2 : 3);                    // an Expression's tier
 const propTier = (i) => (i < 5 ? 0 : i < 10 ? 1 : i < 15 ? 2 : 3);                // an Item's tier: 5 Common, 5 Rare, 5 Epic, 3 Legendary
@@ -57,8 +68,13 @@ export function backdropIndex(look) {
   if (((l >> 13) & 3) === 3 || ((l >> 7) & 7) === 7) l &= 0x9fff;
   return ((l ^ (l >> 4) ^ (l >> 8) ^ (l >> 12)) & 0xffff) % 6;
 }
-/** The Background trait: Common and Rare a flat colour chosen by the look, Epic and Legendary their picture. */
-export const backdropName = (rarity, look) => NAMES.backdrop[rarity >= 2 ? 10 + rarity : rarity * 6 + backdropIndex(look)];
+/** Epic and Legendary: which picture, from the moment, the expression and the item only (the game's sceneOf and the contract's). */
+export function sceneOf(rarity, action, expression, prop) {
+  const h = mix32(mix32((0xce11 + Math.imul(action, 65537) + Math.imul(expression, 2097169) + Math.imul(prop, 33554467)) >>> 0));
+  return rarity === 3 ? 18 + h % 3 : 12 + h % 6;
+}
+/** The Background trait: Common and Rare a flat colour chosen by the look, Epic and Legendary a picture. */
+export const backdropName = (rarity, look, action, expression, prop) => NAMES.backdrop[rarity >= 2 ? sceneOf(rarity, action, expression, prop) : rarity * 6 + backdropIndex(look)];
 
 /** The token's traits from the query, or null when the contract could never have produced them. */
 export function parseToken(q) {
@@ -76,9 +92,11 @@ export function attributes(t) {
   if (facial === 3 || hair === 7) facial = 0;                  // what is drawn: facial hair 3 draws none, a Ponytail is always clean-shaven
   const a = (trait_type, value) => ({ trait_type, value }), d = details(l, t.a, t.e, t.p, t.s);
   return [
-    a('Background', backdropName(t.r, l)), a('Role', NAMES.role[role]), a('Pass', NAMES.pass[NAMES.passOfRole[role]]), a('Gender', d.fem ? 'Woman' : 'Man'),
-    a('Hair', NAMES.hair[hair]), a('Hair Color', NAMES.hairColor[color]),
-    a('Facial Hair', NAMES.facial[facial]), a('Eyewear', l >> 15 === 1 ? 'Glasses' : 'None'),
+    a('Background', backdropName(t.r, l, t.a, t.e, t.p)), a('Role', NAMES.role[role]), a('Outfit', NAMES.outfit[d.cut * 2 + d.fem]), a('Outfit Color', NAMES.outfitColor[d.wear]), a('Trim', NAMES.trim[d.trim]),
+    a('Headwear', NAMES.headwear[NAMES.headOfRole[role] && NAMES.headOfRole[role] * 2 - 1 + d.fem]), a('Pass', NAMES.pass[NAMES.passOfRole[role]]), a('Gender', d.fem ? 'Woman' : 'Man'),
+    a('Hair', NAMES.hair[hair * 2 + d.fem]), a('Hair Color', NAMES.hairColor[color]),
+    a('Facial Hair', NAMES.facial[d.fem ? 0 : facial]), a('Face Paint', NAMES.paint[d.fem ? facial : 0]), a('Eyewear', l >> 15 === 1 ? 'Glasses' : 'None'),
+    a('Cyberware', NAMES.cyberware[d.tech]),
     a('Eyes', NAMES.eyes[d.eyes]), a('Face Mark', NAMES.faceMark[d.mark]), a('Earring', NAMES.earring[d.earring]),
     a('Expression', NAMES.expression[t.e]), a('Item', NAMES.prop[t.p]), a('Pin', NAMES.pin[d.pin]), a('Necklace', NAMES.necklace[d.necklace]), a('Moment', NAMES.action[t.a]), a('Tier', NAMES.rarity[t.r]),
     { display_type: 'number', trait_type: 'Score', value: t.s },
@@ -90,7 +108,7 @@ export function metadata(t, site) {
   return {
     name: 'Not Fungible Avatar #' + t.id,
     description: DESCRIPTION,
-    image: `${site}/nft.gif?v=1${q}`,
+    image: `${site}/nft.gif?v=2${q}`,
     animation_url: `${site}/game/?view=avatar${q}`,
     attributes: attributes(t),
   };

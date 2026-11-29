@@ -28,7 +28,7 @@ export function registrationFile(t, site, contract, chainId = 1, sample = false)
     type: 'https://eips.ethereum.org/EIPS/eip-8004#registration-v1',
     name: sample ? 'Not Fungible Avatar (sample)' : 'Not Fungible Avatar #' + t.id,
     description: `${persona.name}. ${persona.bio} ${persona.moment} ${sample ? 'A sample of the people of Not Fungible Avatars, not a minted token' : 'One of the people of Not Fungible Avatars'}, with a voice that comes from its traits.`,
-    image: `${site}/nft.gif?v=1&${q}`,
+    image: `${site}/nft.gif?v=2&${q}`,
     services: [
       { name: 'web', endpoint: `${site}/#agents` },
       { name: 'chat', endpoint: `${site}/api/agent?${q}`, version: '1' },
