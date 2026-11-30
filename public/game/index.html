@@ -846,15 +846,18 @@
       return 0;
     }
 
-    /* The paid official score carries the tier: tier * 100000 + points (points capped at 99999), at least 1 so that a run of zero
-       points still stands on the leaderboard. tier = floor(score / 100000), points = score % 100000. The live HUD and the end screen
-       keep showing points. The verifier's score op and the arcade's scoring return this; the free trial does not use it. */
-    var TIER_STEP = 100000;
+    /* The paid official score carries the points first and the tier last, so the leaderboard ranks by points and, on equal points,
+       by tier: SCORE_BASE + points * 10 + tier (points capped at 99999), from 1,000,000 to 1,999,993. Runs recorded before 2026-11-30
+       carry the older tier * 100000 + points (at most 399,999): both are read by value, never by date, so every run ever recorded still
+       gives its own tier and points. rankKeyOfScore orders the two alike (points, then tier). The live HUD and the end screen keep
+       showing points. The verifier's score op and the arcade's scoring return encodeScore; the free trial does not use it. */
+    var TIER_STEP = 100000, SCORE_BASE = 1000000;
     function encodeScore(tier, points) {
-      return Math.max(1, tier * TIER_STEP + Math.min(Math.max(0, Math.floor(points)), TIER_STEP - 1));
+      return SCORE_BASE + Math.min(Math.max(0, Math.floor(points)), TIER_STEP - 1) * 10 + tier;
     }
-    function tierOfScore(score) { return Math.floor(score / TIER_STEP); }
-    function pointsOfScore(score) { return score % TIER_STEP; }
+    function tierOfScore(score) { return score >= SCORE_BASE ? (score - SCORE_BASE) % 10 : Math.floor(score / TIER_STEP); }
+    function pointsOfScore(score) { return score >= SCORE_BASE ? Math.floor((score - SCORE_BASE) / 10) : score % TIER_STEP; }
+    function rankKeyOfScore(score) { return pointsOfScore(score) * 10 + tierOfScore(score); }
 
     /* Item or expression of a tier. Expressions: 3/3/3/2 (TIER_OF_11). Items: 5/5/5/3 (TIER_OF_PROP, the contract's own). */
     function pickInTier(tier, seed, salt, items) {
@@ -929,12 +932,12 @@
       BACKDROPS: BACKDROPS, BACKDROP_COLORS: BACKDROP_COLORS, EVENT: EVENT,
       backdropOf: backdropOf, backdropIndex: backdropIndex, sceneOf: sceneOf,
       OUTFITS: OUTFITS, OUTFIT_COLORS: OUTFIT_COLORS, TRIMS: TRIMS, HEADWEAR: HEADWEAR, HEAD_OF_ROLE: HEAD_OF_ROLE, FACE_PAINTS: FACE_PAINTS, CYBERWARE: CYBERWARE,
-      TIER_OF_11: TIER_OF_11, TIER_OF_PROP: TIER_OF_PROP, PROP_START: PROP_START, PROP_COUNT: PROP_COUNT, TIER_STEP: TIER_STEP, RARE_LEVELS: RARE_LEVELS, EPIC_LEVELS: EPIC_LEVELS, LEGENDARY_BATTERY: LEGENDARY_BATTERY,
+      TIER_OF_11: TIER_OF_11, TIER_OF_PROP: TIER_OF_PROP, PROP_START: PROP_START, PROP_COUNT: PROP_COUNT, TIER_STEP: TIER_STEP, SCORE_BASE: SCORE_BASE, RARE_LEVELS: RARE_LEVELS, EPIC_LEVELS: EPIC_LEVELS, LEGENDARY_BATTERY: LEGENDARY_BATTERY,
       createRun: createRun, advance: advance, applyInput: applyInput, validateInput: validateInput,
       actorLane: actorLane, heatOf: heatOf, speedOf: speedOf, multOf: multOf,
       isFinished: isFinished, survived: survived, score: score, rarityOf: rarityOf, shareGrid: shareGrid,
       traitsOf: traitsOf, traitSeedOfRun: traitSeedOfRun, picksOf: picksOf, pickInTier: pickInTier,
-      encodeScore: encodeScore, tierOfScore: tierOfScore, pointsOfScore: pointsOfScore, view: view, hash32: hash32, canonLook: canonLook, culpritOf: culpritOf
+      encodeScore: encodeScore, tierOfScore: tierOfScore, pointsOfScore: pointsOfScore, rankKeyOfScore: rankKeyOfScore, view: view, hash32: hash32, canonLook: canonLook, culpritOf: culpritOf
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.AEEngine = api;

@@ -22,10 +22,12 @@ export const canonLook = (look) => {
 };
 export const lookOfSeed = (seed) => canonLook(hash32(seed >>> 0, 0x10c));
 
-/* The score carries the tier: tier * 100000 + points (points capped at 99999, at least 1 overall). The game's encodeScore. */
-export const TIER_STEP = 100000;
-export const tierOfScore = (score) => Math.floor(score / TIER_STEP);
-export const pointsOfScore = (score) => score % TIER_STEP;
+/* The score carries the points and the tier: SCORE_BASE + points * 10 + tier (points capped at 99999), the game's encodeScore since
+   2026-11-30; runs recorded before it carry tier * 100000 + points (below SCORE_BASE). Both are read by value. The game's tierOfScore
+   and pointsOfScore (tests/claim-function.test.mjs compares them). */
+export const TIER_STEP = 100000, SCORE_BASE = 1000000;
+export const tierOfScore = (score) => (score >= SCORE_BASE ? (score - SCORE_BASE) % 10 : Math.floor(score / TIER_STEP));
+export const pointsOfScore = (score) => (score >= SCORE_BASE ? Math.floor((score - SCORE_BASE) / 10) : score % TIER_STEP);
 
 /* The luck of the run: the game's traitSeedOfRun and picksOf (index.html ae-engine), with the same tier tables. */
 export function traitSeedOfRun(runId) {

@@ -3,7 +3,7 @@
  * The game's verifier holds no secret and the page can say anything, so a page only names a run: { runId, seed, startedAt }.
  * This file finds that run on Studio's PUBLIC leaderboard (GET <game origin>/api/v1/games/<game id>/scoring/leaderboard?from=&to=),
  * walking time windows around startedAt until the run's own id (scoreId) turns up, and takes from that entry everything that matters:
- * the wallet that played, the score (which carries the tier: tier * 100000 + points) and its trust level. The traits come from the same rules
+ * the wallet that played, the score (which carries the tier and the points: mint-core's tierOfScore and pointsOfScore read both formats) and its trust level. The traits come from the same rules
  * as the game (tier from the score; moment, expression and item from the run id; the person from the seed, which only picks a look).
  * Then it signs the run for the collection and sends grantRun from the site's wallet (gas only, about 100,000), so the traits are on chain
  * as a ticket for the wallet that played. The ticket goes to Studio's wallet, never to one from the page: anyone may post anybody's run
@@ -12,7 +12,7 @@
  */
 import {
   addressOf, canonLook, grantCalldata, grantRecord, grantRunsCalldata, hexToBytes, keccak, lookOfSeed, mintHash, picksOf, pointsOfScore, runIdOf, signHash, signRawTx, signerKeyOf,
-  tierOfScore, traitSeedOfRun,
+  TIER_STEP, tierOfScore, traitSeedOfRun,
 } from './mint-core.mjs';
 
 export const TRANSFER = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
@@ -238,7 +238,7 @@ export function entryToRun(entry, runId, seed, chainId = 1) {
   const text = typeof entry.score === 'number' ? String(entry.score) : entry.score;
   if (typeof text !== 'string' || !/^\d{1,16}$/.test(text) || !Number.isSafeInteger(Number(text))) return new Error('This run has no valid score.');
   const score = Number(text), tier = tierOfScore(score), points = pointsOfScore(score);
-  if (tier > 3 || score < 1) return new Error('This is not a score the game can give.');
+  if (tier > 3 || score < 1 || points >= TIER_STEP) return new Error('This is not a score the game can give.');
   const picks = picksOf(tier, traitSeedOfRun(runId));
   const wallet = p.id.toLowerCase();
   return {
